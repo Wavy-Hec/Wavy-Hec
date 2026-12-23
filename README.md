@@ -10,7 +10,7 @@ I'm looking for a full-time job in robotics or machine learning. Email is the be
 
 ## Projects
 
-<a href="https://github.com/Wavy-Hec/drone-search-rescue"><img src="clips/drone.gif" width="49%" alt="The drone flying over the rubble in Isaac Sim"> <img src="clips/rescue.gif" width="49%" alt="The robot dog walking up to a person the drone found"></a>
+![Left: the drone flying over the rubble in Isaac Sim. Right: the robot dog walking up to a person the drone found.](clips/drone-search-rescue.gif)
 
 **[Drone search and rescue](https://github.com/Wavy-Hec/drone-search-rescue)**<br>
 A drone flies over a disaster site in Isaac Sim, maps it and marks the people it finds. Then a robot dog walks out to one of them. I trained the flying and the walking with RL.
@@ -23,7 +23,7 @@ My thesis project. It tests how well vision-language models answer questions tha
 
 | [FlowCount](https://github.com/Wavy-Hec/ObjectDetection) | [Poker RL](https://github.com/Wavy-Hec/poker-rl) | [planet.txt](https://github.com/Wavy-Hec/planet.txt) |
 | --- | --- | --- |
-| <img src="clips/flowcount.gif" width="260" alt="FlowCount tracking cartoon cars"> | <img src="clips/poker.gif" width="260" alt="A hand against the trained bots"> | <img src="clips/planet.gif" width="260" alt="Flying down to a planet drawn in text"> |
+| <img src="clips/flowcount.gif" width="245" alt="FlowCount tracking cartoon cars"> | <img src="clips/poker.gif" width="245" alt="A hand against the trained bots"> | <img src="clips/planet.gif" width="245" alt="Flying down to a planet drawn in text"> |
 | Tracks and counts traffic. The cartoon cars are my test scene, but it runs on real video. | Six-player hold'em against bots that learned by playing older versions of themselves. | A planet made of text that you can land on and walk around. [Play it here.](https://wavy-hec.github.io/planet.txt/) |
 
 ## Papers
