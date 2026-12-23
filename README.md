@@ -1,12 +1,12 @@
 <a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/banner.webp" width="100%" alt="Hector Lugo III. My photo of a canyon redrawn in text characters, with a ringed planet turning in the night sky."></a>
 
-[Portfolio](https://wavy-hec.github.io/PortfolioWebsite/) | [Resume](https://wavy-hec.github.io/PortfolioWebsite/resume.html) | [LinkedIn](https://linkedin.com/in/hector-lugo-3rd) | [Google Scholar](https://scholar.google.com/citations?user=Z-sAdqMAAAAJ&hl=en) | [hlugo576@gmail.com](mailto:hlugo576@gmail.com)
+[Portfolio](https://wavy-hec.github.io/PortfolioWebsite/) | [Resume](https://wavy-hec.github.io/PortfolioWebsite/#resume) | [LinkedIn](https://linkedin.com/in/hector-lugo-3rd) | [Google Scholar](https://scholar.google.com/citations?user=Z-sAdqMAAAAJ&hl=en) | [hlugo576@gmail.com](mailto:hlugo576@gmail.com)
 
 Hi, I'm Hector. I graduated from UTRGV with a master's in computer science. Most of my work is reinforcement learning for robots, and using vision-language models to tell them where to go.
 
 I interned at the Air Force Research Laboratory last summer on multi-camera video, and I'm still working on that project in collaboration with the SWARM Lab at UT Austin. I was also at Idaho National Laboratory for about a year, using autoencoders to clean up smart-grid signals. At UTRGV I co-taught intro CS and was a TA for image processing.
 
-I'm looking for a full-time job in robotics or machine learning. Email is the best way to reach me.
+I'm looking for a full-time job in robotics or machine learning, and I'm open to PhD opportunities too. Email is the best way to reach me.
 
 ## Projects
 
