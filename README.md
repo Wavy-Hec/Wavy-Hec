@@ -1,4 +1,4 @@
-<a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/cover.svg" width="100%" alt="Hector Lugo III, robotics and machine learning. A robot dog and a hiker cross a ridge at sunset with a drone overhead."></a>
+<a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/banner.webp" width="100%" alt="Hector Lugo III. My photo of a canyon redrawn in text characters, with a ringed planet turning in the night sky."></a>
 
 [Portfolio](https://wavy-hec.github.io/PortfolioWebsite/) | [Resume](https://wavy-hec.github.io/PortfolioWebsite/resume.html) | [LinkedIn](https://linkedin.com/in/hector-lugo-3rd) | [Google Scholar](https://scholar.google.com/citations?user=Z-sAdqMAAAAJ&hl=en) | [hlugo576@gmail.com](mailto:hlugo576@gmail.com)
 
@@ -37,4 +37,4 @@ My thesis project. It tests how well vision-language models answer questions tha
 
 <img src="1000056194.JPG" width="420" alt="Hector sitting on a canyon rim">
 
-When I'm not working I do taekwondo and go hiking.
+The banner is this photo drawn in text, with a planet from planet.txt in the sky. When I'm not working I do taekwondo and go hiking.
