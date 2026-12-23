@@ -4,7 +4,7 @@
 
 Hi, I'm Hector. I just finished my master's in computer science at UTRGV. Most of my work is reinforcement learning for robots, and using vision-language models to tell them where to go.
 
-I interned at the Air Force Research Laboratory last summer on multi-camera video, and I'm still working on that project with the SWARM Lab at UT Austin. I was also at Idaho National Laboratory for about a year, using autoencoders to clean up smart-grid signals. At UTRGV I co-taught intro CS and was a TA for image processing.
+I interned at the Air Force Research Laboratory last summer on multi-camera video, and I'm still working on that project in collaboration with the SWARM Lab at UT Austin. I was also at Idaho National Laboratory for about a year, using autoencoders to clean up smart-grid signals. At UTRGV I co-taught intro CS and was a TA for image processing.
 
 I'm looking for a full-time job in robotics or machine learning. Email is the best way to reach me.
 
