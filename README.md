@@ -15,10 +15,10 @@ I'm looking for a full-time job in robotics or machine learning. Email is the be
 **[Drone search and rescue](https://github.com/Wavy-Hec/drone-search-rescue)**<br>
 A drone flies over a disaster site in Isaac Sim, maps it and marks the people it finds. Then a robot dog walks out to one of them. I trained the flying and the walking with RL.
 
-![The Go2 walking to a chair in MuJoCo, with its camera view on the right.](clips/go2.gif)
+<img src="clips/go2-camera.gif" width="400" alt="View from the Go2's camera as it walks past a couch and up to a chair">
 
 **[VLM navigation](https://github.com/Wavy-Hec/VLM)**<br>
-A vision-language model steers a simulated Go2 using only its camera. This was our ICMLA paper. The follow-up in this repo adds memory, so the robot can look for something that's out of view. The clip shows the walking policy, with directions from the simulator instead of the VLM.
+A vision-language model steers a simulated Go2 using only its camera. This was our ICMLA paper. The follow-up in this repo adds memory, so the robot can look for something that's out of view. The clip is what its camera sees on the way to a chair, with directions from the simulator instead of the VLM.
 
 **[MultiCam](https://github.com/Wavy-Hec/MultiCam)**<br>
 My thesis project. It tests how well vision-language models answer questions that need more than one camera.
