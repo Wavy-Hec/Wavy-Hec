@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/cover.svg" width="100%" alt="Hector Lugo III. I train robots to see, decide and move. A robot dog trots across a ridge at sunset with a drone overhead."></a>
+  <a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/cover.svg" width="100%" alt="Hector Lugo III. I train robots to see, decide and move. A robot dog and a hiker cross a ridge at sunset with a drone overhead."></a>
 </p>
 
 <p align="center">
@@ -21,15 +21,15 @@ Every layer opens its project.
 <p align="center">
   <a href="https://wavy-hec.github.io/planet.txt/"><img align="top" src="assets/layer-1-orbit.svg" width="100%" alt="planet.txt. A planet you can fly down to and walk on, made of text."></a>
   <a href="https://github.com/Wavy-Hec/drone-search-rescue"><img align="top" src="assets/layer-2-sky.svg" width="100%" alt="Drone Search and Rescue. The drone maps a disaster site and pins everyone it finds. Then a robot walks to them."></a>
-  <a href="https://github.com/Wavy-Hec/MultiCam"><img align="top" src="assets/layer-3-ridge.svg" width="100%" alt="MultiCam. One scene, many cameras. Can an AI put the views together and answer?"></a>
+  <a href="https://github.com/Wavy-Hec/MultiCam"><img align="top" src="assets/layer-3-ridge.svg" width="100%" alt="MultiCam. Three cameras saw the kick. Can one model put their views together?"></a>
   <a href="https://github.com/Wavy-Hec/VLM"><img align="top" src="assets/layer-4-ground.svg" width="100%" alt="VLM Navigation. Tell a robot dog where to go, and it finds the way by looking."></a>
   <a href="https://github.com/Wavy-Hec/ObjectDetection"><img align="top" src="assets/layer-5-street.svg" width="100%" alt="FlowCount. Counts live traffic and flags anyone going the wrong way."></a>
   <a href="https://github.com/Wavy-Hec/poker-rl"><img align="top" src="assets/layer-6-basement.svg" width="100%" alt="Poker RL. It learned poker by playing itself. There's a seat open for you."></a>
 </p>
 
-## How each one works
+## The short version
 
-| Project | Under the hood | Built with |
+| Project | How it works | Built with |
 | :-- | :-- | :-- |
 | [**Drone Search & Rescue**](https://github.com/Wavy-Hec/drone-search-rescue) | A PPO policy flies the survey and a fine-tuned YOLO finds people. In the recorded mission it found all 10 in the survey area with no false alarms, 4 cm off on average. | Isaac Sim, Isaac Lab, PyTorch |
 | [**VLM Navigation**](https://github.com/Wavy-Hec/VLM) | A frozen vision-language model steers and a learned policy walks, on simulated Go2 and G1 robots. A memory it can revise helps it search for targets it can't see. | Qwen3-VL, PPO, MuJoCo |
@@ -53,9 +53,9 @@ Every layer opens its project.
 - [Offline Reinforcement Learning Approaches for Safe and Effective Smart Grid Control](https://par.nsf.gov/servlets/purl/10673002), ICICT 2025
 - [Spectral Clustering in Railway Crossing Accidents Analysis](https://scholarworks.utrgv.edu/me_fac/354/), ASME Joint Rail Conference 2024 ([code](https://github.com/Wavy-Hec/railway-accident-clustering))
 
-## Away from the keyboard
+## Outside of work
 
-I train Taekwondo and hike, and I'm slowly working up to summiting a real mountain.
+Taekwondo and hiking, which is why there's a kick and a backpack hidden up there. I'm slowly working up to summiting a real mountain.
 
 <p align="center">
   <img src="1000056194.JPG" width="520" alt="Hector sitting on a canyon rim, looking out over red rock">

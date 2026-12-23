@@ -111,6 +111,13 @@ class Page:
         self.defs.append(f'<g id="{i}">{art}</g>')
         return f'<g class="{c}"><use href="#{i}"/><use href="#{i}" x="{period}"/></g>'
 
+    def light(self, color, x2, y2, near=.75, far=.12):
+        """A beam's fill: bright at the lamp, faint at the far end."""
+        i = self.id("l")
+        self.defs.append(f'<linearGradient id="{i}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{x2}" y2="{y2}">'
+                         f'<stop stop-color="{color}" stop-opacity="{near}"/><stop offset="1" stop-color="{color}" stop-opacity="{far}"/></linearGradient>')
+        return f"url(#{i})"
+
     def halftone(self, y0, y1, color, step=14, up=True):
         """Dots that grow from y0 to y1 until they meet, like a printed gradient."""
         rows = int((y1 - y0) / (step / 2))
@@ -245,13 +252,63 @@ def drone(p, x, y, k=1.0, accent=CORAL):
             f'{rotor(-108,-22,False)}{rotor(108,-22,False)}</g></g>')
 
 
-def person(x, y, k=1.0, fill=PAPER, arm=""):
-    """A small figure with one arm up, its feet on y."""
-    return (f'<g transform="translate({x} {y}) scale({k})"><g stroke="{INK}" stroke-width="15" stroke-linecap="round" fill="none">'
-            f'<path d="M0,-42V-22L-8,0M0,-22L9,0M0,-38L-13,-24"/><path class="{arm}" d="M0,-38L14,-56"/></g>'
-            f'<circle cy="-55" r="13" fill="{INK}"/><g stroke="{fill}" stroke-width="8" stroke-linecap="round" fill="none">'
-            f'<path d="M0,-42V-22L-8,0M0,-22L9,0M0,-38L-13,-24"/><path class="{arm}" d="M0,-38L14,-56"/></g>'
-            f'<circle cy="-55" r="9" fill="{fill}"/></g>')
+def figure(limbs, head, fill=PAPER, belt=None):
+    """A small figure from its limbs, inked first and then filled."""
+    d = "".join(limbs)
+    out = (f'<path d="{d}" stroke="{INK}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+           f'<circle cx="{head[0]}" cy="{head[1]}" r="13" fill="{INK}"/>'
+           f'<path d="{d}" stroke="{fill}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+           f'<circle cx="{head[0]}" cy="{head[1]}" r="9" fill="{fill}"/>')
+    return out + (f'<path d="{belt}" stroke="{CORAL}" stroke-width="5" stroke-linecap="round" fill="none"/>' if belt else "")
+
+
+def waver(p, x, y, k, pace, flip=False):
+    """Someone in the rubble, waving at the drone at their own pace."""
+    arm = p.anim({0: "transform:rotate(-8deg)", 50: "transform:rotate(26deg)", 100: "transform:rotate(-8deg)"}, pace, "ease-in-out", -pace * .4)
+    body = figure(["M0,-42V-22L-8,0", "M0,-22L9,0", "M0,-38L-13,-24"], (0, -55))
+    up = (f'<g transform="translate(0 -38)"><g class="{arm}"><path d="M0,0L14,-20" stroke="{INK}" stroke-width="15" stroke-linecap="round"/>'
+          f'<path d="M0,0L14,-20" stroke="{PAPER}" stroke-width="8" stroke-linecap="round"/></g></g>')
+    return f'<g transform="translate({x} {y}) scale({-k if flip else k} {k})">{up}{body}</g>'
+
+
+def fighter(p, x, y, k):
+    """Bounces in a fighting stance, then throws a high kick."""
+    dur = 3.2
+    poses = (
+        (figure(["M0,-42V-22L-15,-10L-13,0", "M0,-22L13,-12L16,0", "M0,-38L9,-30L17,-41", "M0,-38L-5,-28L7,-26"], (1, -56), belt="M-4,-24H5"),
+         {0: 1, 58: 0, 84: 1}),
+        (figure(["M-4,-42L0,-23L-3,-11L-1,0", "M0,-23L15,-31L9,-15", "M-4,-39L6,-33L12,-41", "M-4,-39L-12,-29"], (-5, -56), belt="M-4,-24H4"),
+         {0: 0, 58: 1, 63: 0, 78: 1, 84: 0}),
+        (figure(["M-13,-39L0,-24L-3,-11L-1,0", "M0,-24L38,-54", "M-13,-37L-2,-43", "M-13,-37L-24,-27"], (-19, -51), belt="M-4,-28L3,-22")
+         + f'<path d="M20,-8A52,52 0 0,0 46,-44" stroke="{YELLOW}" stroke-width="6" stroke-linecap="round" fill="none"/>',
+         {0: 0, 63: 1, 78: 0}),
+    )
+    out = ""
+    for i, (art, keys) in enumerate(poses):
+        f = {t: f"opacity:{v}" for t, v in keys.items()}
+        f[100] = f"opacity:{list(keys.values())[-1]}"
+        out += f'<g class="{p.anim(f, dur, "step-end")}" opacity="{keys[0]}">{art}</g>'
+    hop = p.anim({0: "transform:translateY(0)", 50: "transform:translateY(-4px)", 100: "transform:translateY(0)"}, .4, "ease-in-out")
+    return f'<g transform="translate({x} {y}) scale({k})"><g class="{hop}">{out}</g></g>'
+
+
+def hiker(p, x, y, k, cycle):
+    """Walks along behind the robot with a pack and a stick."""
+    def swing(a, o=0):
+        return p.anim({0: f"transform:rotate({a}deg)", 50: f"transform:rotate({-a}deg)", 100: f"transform:rotate({a}deg)"}, cycle, "ease-in-out", o)
+
+    def limb(d, cls, at, col=PAPER):
+        return (f'<g transform="translate({at})"><g class="{cls}"><path d="{d}" stroke="{INK}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+                f'<path d="{d}" stroke="{col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>')
+
+    bob = p.anim({0: "transform:translateY(0)", 25: "transform:translateY(-3px)", 50: "transform:translateY(0)", 75: "transform:translateY(-3px)",
+                  100: "transform:translateY(0)"}, cycle, "ease-in-out")
+    stick = (f'<g transform="translate(3 -37)"><g class="{swing(14)}"><path d="M0,0L15,8" stroke="{INK}" stroke-width="15" stroke-linecap="round"/>'
+             f'<path d="M15,-10L19,38" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path d="M0,0L15,8" stroke="{PAPER}" stroke-width="8" stroke-linecap="round"/></g></g>')
+    return (f'<g transform="translate({x} {y}) scale({k})">{limb("M0,0L2,11L-1,21", swing(-26), "0 -21", "#8d93a8")}{limb("M0,0L2,11L-1,21", swing(26), "0 -21")}'
+            f'<g class="{bob}"><path d="M-6,-45H-20Q-25,-45 -25,-39V-24Q-25,-19 -20,-19H-6z" fill="{CORAL}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M-27,-49H-6" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><path d="M-27,-49H-6" stroke="{TEAL}" stroke-width="6" stroke-linecap="round"/>'
+            f'{figure(["M2,-41L0,-21"], (5, -55))}<path d="M-5,-58A10,10 0 0,1 15,-58L22,-56" fill="{TEAL}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>{stick}</g></g>')
 
 
 def corners(x, y, w, h, color, s=16, sw=5):
@@ -284,10 +341,10 @@ def cover():
     dur = W / (4 * STRIDE * k / cycle)
     p.add(p.scroll(f'<rect y="462" width="{W+2}" height="80" fill="{INK}"/>' + grass(466, 120, 8, 30, INK, 8), W, dur))
     p.add(drone(p, 842, 104, .78))
-    p.add(dog(p, 742, 478, k, cycle))
+    p.add(hiker(p, 570, 470, 1.18, cycle), dog(p, 742, 478, k, cycle))
     p.add(p.scroll(grass(522, 46, 18, 62, "#1b2038", 21), W, dur * .72))
     p.add(title("Hector", 48, 128, 104), title("Lugo III", 48, 236, 104))
-    p.add(f'<path d="{ZEN.path("I train robots to see, decide and move.", 52, 502, 31)}" fill="{PAPER}" stroke="{INK}" '
+    p.add(f'<path d="{ZEN.path("I train robots to see, decide and move.", 52, 506, 30)}" fill="{PAPER}" stroke="{INK}" '
           f'stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>')
     p.save("cover.svg")
 
@@ -349,8 +406,8 @@ def orbit():
         p.add(f'<g transform="translate({cx-R-6} 0)">{p.scroll(art, cols*11, 30, cols*11)}</g>')
     p.add(f'<path d="M{cx-R-9},{cy-R-9}H{cx+R+9}V{cy+R+9}H{cx-R-9}z M{cx-46-R*1.06},{cy-34}a{R*1.06},{R*1.06} 0 1,0 {R*2.12},0'
           f'a{R*1.06},{R*1.06} 0 1,0 {-R*2.12},0z" fill="{INK}" fill-rule="evenodd" opacity=".72"/></g>')
-    beam = p.anim({0: "opacity:.95", 50: "opacity:.35", 100: "opacity:.95"}, 2.4, "ease-in-out")
-    p.add(f'<g class="{beam}"><path d="M{cx-62},{cy-84}l-46,-84l13,-7z" fill="{YELLOW}"/><circle cx="{cx-62}" cy="{cy-84}" r="7" fill="{YELLOW}"/></g>')
+    beam = p.anim({0: "opacity:1", 50: "opacity:.55", 100: "opacity:1"}, 2.4, "ease-in-out")
+    p.add(f'<g class="{beam}"><g transform="translate({cx-62} {cy-84}) rotate(-31)"><path d="M-4,0L-9,-128H9L4,0z" fill="{p.light(YELLOW, 0, -128, 1, 0)}"/></g><circle cx="{cx-62}" cy="{cy-84}" r="7" fill="{YELLOW}"/></g>')
     p.add(ring(True))
     p.add(caption("planet.txt", ["A planet you can fly down to", "and walk on, made of text."], 48, 176))
     p.halftone(350, 422, NAVY)
@@ -366,7 +423,7 @@ def sky():
                     for x, y, w, c in ((60, 330, 170, "#3f6db0"), (560, 296, 150, "#3f6db0"), (300, 372, 200, "#5d8bc8"), (780, 380, 160, "#5d8bc8")))
     p.add(p.scroll(cloud, W, 80))
     sweep = p.anim({0: "transform:rotate(17deg)", 50: "transform:rotate(-17deg)", 100: "transform:rotate(17deg)"}, 7, "ease-in-out")
-    p.add(f'<g transform="translate(700 172)"><g class="{sweep}"><path d="M0,0L-92,330H92z" fill="{YELLOW}" opacity=".5"/>'
+    p.add(f'<g transform="translate(700 172)"><g class="{sweep}"><path d="M0,0L-92,330H92z" fill="{p.light(YELLOW, 0, 330, .8, .3)}"/>'
           f'<path d="M0,0L-92,330M0,0L92,330" stroke="{YELLOW}" stroke-width="3" stroke-dasharray="4 10"/></g></g>')
     # The rubble.
     rnd = random.Random(6)
@@ -376,10 +433,8 @@ def sky():
         blocks += (f'<rect x="{x}" y="{474-s*.6:.0f}" width="{s*1.2:.0f}" height="{s*1.6:.0f}" fill="{rnd.choice(("#1b2038", "#262c4a", "#30365a"))}" '
                    f'stroke="{INK}" stroke-width="4" transform="rotate({rnd.uniform(-24, 24):.0f} {x+s/2:.0f} 470)"/>')
     p.add(blocks, f'<path d="M0,476L120,470L300,482L520,472L760,482L1000,474V510H0z" fill="{INK}"/>')
-    wave = p.anim({0: "transform:rotate(0)", 50: "transform:rotate(-26deg)", 100: "transform:rotate(0)"}, .8, "ease-in-out",
-                  extra="transform-origin:0 -38px;")
-    for x, a, b in ((600, 58, 42), (712, 33, 67), (806, 12, 88)):
-        p.add(person(x, 480, .95, arm=wave))
+    for x, a, b, k, pace, flip in ((600, 58, 42, 1, .7, False), (712, 33, 67, .82, .52, True), (806, 12, 88, 1.08, .95, True)):
+        p.add(waver(p, x, 480, k, pace, flip))
         lo = min(a, b)
         pop = p.anim({0: "transform:scale(1)", max(lo - 6, 1): "transform:scale(1)", lo: "transform:scale(1.5)", lo + 7: "transform:scale(1)",
                       100: "transform:scale(1)"}, 7, "ease-in-out")
@@ -392,15 +447,12 @@ def sky():
 
 
 def ridge_layer():
-    p = Page(440, "MultiCam: can an AI answer questions from many cameras at once?", BLUE)
+    p = Page(440, "MultiCam: can one model put many camera views together?", BLUE)
     p.add(f'<rect width="{W}" height="26" fill="{INK}"/>')
     p.halftone(40, 200, CORAL)
     p.add(f'<rect y="198" width="{W}" height="260" fill="{CORAL}"/>')
     p.add(ridge(330, 60, 31, "#7c3350"), ridge(392, 40, 17, "#3a2348"))
-    p.add(f'<path d="M0,402L200,394L460,404L740,392L1000,400V450H0z" fill="{INK}"/>')
     walk = p.anim({0: "transform:translateX(-56px)", 50: "transform:translateX(56px)", 100: "transform:translateX(-56px)"}, 8, "ease-in-out")
-    wave = p.anim({0: "transform:rotate(0)", 50: "transform:rotate(-26deg)", 100: "transform:rotate(0)"}, .8, "ease-in-out",
-                  extra="transform-origin:0 -38px;")
     fx, fy = 724, 360
     cams = ((524, 236, TEAL), (724, 118, YELLOW), (926, 236, PAPER))
     heads = ""
@@ -410,16 +462,17 @@ def ridge_layer():
         turn = p.anim({0: f"transform:rotate({aim(-56):.1f}deg)", 50: f"transform:rotate({aim(56):.1f}deg)",
                        100: f"transform:rotate({aim(-56):.1f}deg)"}, 8, "ease-in-out")
         L = math.hypot(fx - cx, fy - cy) + 40
-        p.add(f'<g transform="translate({cx} {cy})"><g class="{turn}" transform="rotate({aim(-56):.1f})"><path d="M20,0L{L:.0f},-62V62z" fill="{c}" opacity=".4"/></g></g>')
+        p.add(f'<g transform="translate({cx} {cy})"><g class="{turn}" transform="rotate({aim(-56):.1f})"><path d="M20,0L{L+90:.0f},-84V84z" fill="{p.light(c, round(L + 60), 0, .8, .12)}"/></g></g>')
         pole = "" if cx == 724 else f'<path d="M{cx},{cy}V404" stroke="{INK}" stroke-width="13"/>'
         heads += (f'{pole}<g transform="translate({cx} {cy})"><g class="{turn}" transform="rotate({aim(-56):.1f})">'
                   f'<path d="M-36,-19H20V19H-36z" fill="{PAPER}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
                   f'<path d="M20,-12H36V12H20z" fill="{INK}"/><circle cx="-20" cy="-4" r="5" fill="{CORAL}"/></g><circle r="8" fill="{INK}"/></g>')
+    p.add(f'<path d="M0,402L200,394L460,404L740,392L1000,400V450H0z" fill="{INK}"/>')
     # The top camera hangs from a wire strung between the poles.
     p.add(f'<path d="M524,232Q620,96 724,100Q830,96 926,232" fill="none" stroke="{INK}" stroke-width="5"/>')
     p.add(heads)
-    p.add(f'<g class="{walk}">{person(724, 402, 1.35, arm=wave)}{corners(690, 304, 72, 104, YELLOW)}</g>')
-    p.add(caption("MultiCam", ["One scene, many cameras.", "Can an AI put the views", "together and answer?"], 48, 176))
+    p.add(f'<g class="{walk}">{fighter(p, 720, 402, 1.4)}{corners(676, 300, 104, 112, YELLOW)}</g>')
+    p.add(caption("MultiCam", ["Three cameras saw the kick.", "Can one model put their", "views together?"], 48, 176))
     p.save("layer-3-ridge.svg")
 
 
@@ -433,7 +486,7 @@ def ground():
     p.add(p.scroll(ridge(316, 40, 23, "#157780"), W, 60), p.scroll(ridge(356, 26, 8, "#0f4f5c"), W, 30))
     p.add(p.scroll(f'<rect y="368" width="{W+2}" height="80" fill="{INK}"/>' + grass(372, 130, 8, 26, INK, 12), W, dur))
     look = p.anim({0: "transform:rotate(-3deg)", 50: "transform:rotate(3deg)", 100: "transform:rotate(-3deg)"}, 3, "ease-in-out")
-    p.add(f'<g transform="translate(756 272)"><g class="{look}"><path d="M0,0L190,-52V52z" fill="{YELLOW}" opacity=".5"/></g></g>')
+    p.add(f'<g transform="translate(756 272)"><g class="{look}"><path d="M0,0L230,-62V62z" fill="{p.light(YELLOW, 225, 0, .95, 0)}"/></g></g>')
     float_ = p.anim({0: "transform:translateY(0)", 50: "transform:translateY(-8px)", 100: "transform:translateY(0)"}, 3, "ease-in-out")
     p.add(f'<g class="{float_}"><circle cx="934" cy="270" r="33" fill="{INK}"/><circle cx="934" cy="270" r="28" fill="{CORAL}"/>'
           f'<path d="M918,258a22,22 0 0,1 18,-10" stroke="{PAPER}" stroke-width="6" stroke-linecap="round" fill="none"/>'
@@ -471,7 +524,7 @@ def street():
         x += w
     p.add(far, f'<path d="{lit}" fill="{YELLOW}" opacity=".8"/>')
     p.add(f'<rect y="302" width="{W}" height="140" fill="#2a2f49"/><path d="M0,304H{W}" stroke="{INK}" stroke-width="8"/>')
-    p.add(f'<path d="M0,358H{W}" stroke="{PAPER}" stroke-width="6" stroke-dasharray="44 30"/>')
+    p.add(f'<path d="M0,346H{W}" stroke="{PAPER}" stroke-width="6" stroke-dasharray="44 30"/>')
     p.add(f'<path d="M720,302V440" stroke="{YELLOW}" stroke-width="8"/>')
     blink = p.anim({0: "opacity:1", 49: "opacity:1", 50: "opacity:.25", 99: "opacity:.25", 100: "opacity:1"}, .6)
 
@@ -482,24 +535,29 @@ def street():
         # Starts part-way round the loop; rest is where it stands with motion turned off.
         c = p.anim({t: f"transform:translateX({x-rest}px)" for t, x in f.items()}, dur, delay=-dur * .72)
         flash = f'<g class="{blink}">' if wrong else "<g>"
-        p.add(f'<g class="{c}"><g transform="translate({rest} {y})">{car(1, col, way < 0 and not wrong)}'
-              f'{flash}{corners(-86, -80, 172, 86, box, 18, 7 if wrong else 5)}</g>{tag(name, -86, -88, CORAL if wrong else YELLOW)}</g></g>')
+        p.add(f'<g class="{c}"><g transform="translate({rest} {y})">{car(.82, col, way < 0 and not wrong)}'
+              f'{flash}{corners(-72, -66, 144, 72, box, 16, 7 if wrong else 5)}</g>{tag(name, -72, -74, CORAL if wrong else YELLOW)}</g></g>')
 
-    drive(342, 1, 14, 0, 62, 420, PAPER, "car 7", TEAL)
-    drive(342, 1, 14, 38, 100, 880, TEAL, "car 4", TEAL)
-    drive(424, -1, 18, 0, 38, 1300, YELLOW, "car 5", YELLOW)
-    drive(424, -1, 18, 13, 51, 1300, TEAL, "car 8", YELLOW)
-    drive(424, 1, 18, 56, 98, 560, CORAL, "wrong way", CORAL, True)
+    drive(328, 1, 14, 0, 62, 420, PAPER, "car 7", TEAL)
+    drive(328, 1, 14, 38, 100, 880, TEAL, "car 4", TEAL)
+    drive(422, -1, 18, 0, 38, 1300, YELLOW, "car 5", YELLOW)
+    drive(422, -1, 18, 13, 51, 1300, TEAL, "car 8", YELLOW)
+    drive(422, 1, 18, 56, 98, 560, CORAL, "wrong way", CORAL, True)
     p.add(caption("FlowCount", ["Counts live traffic and flags", "anyone going the wrong way."], 48, 118))
     p.save("layer-5-street.svg")
 
 
-def card(x, y, r, face=None):
-    pip = (f'<path d="M0,-8C-7,-16 -16,-6 0,8C16,-6 7,-16 0,-8z" fill="{CORAL}"/>' if face == "h" else
-           f'<path d="M0,-12L9,0L0,12L-9,0z" fill="{INK}"/>' if face == "d" else
-           f'<path d="M-9,-14L9,14M9,-14L-9,14" stroke="{PAPER}" stroke-width="3"/>')
-    return (f'<g transform="translate({x} {y}) rotate({r})"><rect x="-17" y="-25" width="34" height="50" rx="4" fill="{PAPER if face else TEAL}" '
-            f'stroke="{INK}" stroke-width="4"/>{pip}</g>')
+def card(x, y, rank=None, k=1.0, r=0):
+    """A heart with its rank, or the back of a card."""
+    face = (text(rank, 0, -4, 21, CORAL, anchor="middle") + f'<path transform="translate(0 11)" d="M0,-5C-6,-13 -15,-5 0,8C15,-5 6,-13 0,-5z" fill="{CORAL}"/>'
+            if rank else f'<path d="M-8,-15H8V15H-8zM-8,-15L8,15M8,-15L-8,15" stroke="{PAPER}" stroke-width="2.5" fill="none"/>')
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({k})"><rect x="-18" y="-26" width="36" height="52" rx="5" fill="{PAPER if rank else TEAL}" '
+            f'stroke="{INK}" stroke-width="4"/>{face}</g>')
+
+
+def chips(x, y, n, col):
+    return "".join(f'<ellipse cx="{x}" cy="{y-i*6}" rx="13" ry="6" fill="{col}" stroke="{INK}" stroke-width="3"/>' for i in range(n)) + \
+        f'<ellipse cx="{x}" cy="{y-(n-1)*6}" rx="6" ry="2.5" fill="{PAPER}"/>'
 
 
 def basement():
@@ -528,12 +586,14 @@ def basement():
     p.add(bot(584, 232, TEAL, 1, .86, 4), bot(684, 222, PAPER, 2, .86, 0), bot(784, 232, CORAL, 3, .86, -4))
     p.add(f'<ellipse cx="{lx}" cy="318" rx="206" ry="52" fill="{INK}"/><ellipse cx="{lx}" cy="308" rx="200" ry="48" fill="#6d3b2e"/><ellipse cx="{lx}" cy="304" rx="178" ry="38" fill="#1b7f6e"/>'
           f'<path d="M{lx-26},356L{lx-40},410H{lx+40}L{lx+26},356z" fill="{INK}"/>')
-    for i, f in enumerate("hddhd"):
-        p.add(card(lx - 84 + i * 42, 302, 0, f).replace('scale', 'scale'))
+    for i, rank in enumerate(("10", "J", "Q", "K", "A")):
+        p.add(card(lx - 84 + i * 42, 300, rank))
+    p.add(chips(lx - 138, 312, 4, CORAL), chips(lx - 118, 322, 2, YELLOW), chips(lx + 134, 314, 3, YELLOW), chips(lx + 112, 324, 5, CORAL))
     p.add(bot(476, 296, YELLOW, 0, 1.04, 7), bot(892, 296, "#8d93a8", 4, 1.04, -7))
     # The lamp and, in front of the table, the empty chair.
     p.add(f'<g transform="translate({lx} 110)"><g class="{sway}"><path d="M0,0V34" stroke="{INK}" stroke-width="6"/><path d="M-46,64L-22,32H22L46,64z" fill="{CORAL}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><ellipse cy="64" rx="24" ry="7" fill="{YELLOW}"/></g></g>')
     bob = p.anim({0: "transform:translateY(0)", 50: "transform:translateY(-6px)", 100: "transform:translateY(0)"}, 1.6, "ease-in-out")
+    p.add(card(lx - 11, 345, None, .8, -9), card(lx + 11, 345, None, .8, 9))
     p.add(f'<g transform="translate({lx} 0)"><path d="M-34,352H34V384H-34z" fill="{PAPER}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-28,384V410M28,384V410" stroke="{INK}" stroke-width="8"/></g>')
     p.add(f'<g class="{bob}">{text("you", lx, 376, 25, INK, anchor="middle")}</g>')
     p.add(caption("Poker RL", ["It learned poker by", "playing itself. There's", "a seat open for you."], 48, 186))
