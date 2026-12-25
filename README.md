@@ -78,11 +78,11 @@ Counts traffic in a video or from a live camera. On city recordings I kept for c
 
 <a href="https://github.com/Wavy-Hec/poker-rl"><img src="clips/poker.webp" width="32%" alt="A hand against the trained bots"></a>
 <a href="https://github.com/Wavy-Hec/planet.txt"><img src="clips/planet.webp" width="32%" alt="Diving from orbit past a planet's ring and down to an island, all in text characters"></a>
-<a href="https://github.com/Wavy-Hec/Chess-AlphaGO"><img src="clips/chess.webp" width="32%" alt="A 5 by 5 chess board next to a printout of what the network was thinking"></a>
+<a href="https://github.com/Wavy-Hec/zero-to-checkmate"><img src="clips/chess.webp" width="32%" alt="A 5 by 5 chess board next to a printout of what the network was thinking"></a>
 
 - **[Poker RL](https://github.com/Wavy-Hec/poker-rl)**: six-player hold'em against bots that learned by playing older versions of themselves.
 - **[planet.txt](https://github.com/Wavy-Hec/planet.txt)**: a planet made of text that you can land on, walk around and ride across.
-- **[Zero to Checkmate](https://github.com/Wavy-Hec/Chess-AlphaGO)**: chess against a network that learned by playing itself. It prints what it was thinking.
+- **[Zero to Checkmate](https://github.com/Wavy-Hec/zero-to-checkmate)**: chess against a network that learned by playing itself. It prints what it was thinking.
 
 Also on my [portfolio](https://wavy-hec.github.io/PortfolioWebsite/#work): an NBA forecast that updates itself every morning, Doom players that learn to talk to each other, and an app that knows your comic from its barcode.
 
