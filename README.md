@@ -1,4 +1,9 @@
-<a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/banner.webp" width="100%" alt="Hector Lugo III. My photo of a canyon redrawn in text characters, with a ringed planet turning in the night sky."></a>
+<a href="https://wavy-hec.github.io/PortfolioWebsite/#work"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.webp">
+<img src="assets/banner.webp" width="100%" alt="Hector Lugo III. Robots, vision and games. A photo of me from behind at the edge of a canyon, redrawn at night in small squares of light. In the sky my projects are constellations that light up one by one: FlowCount, chess, drone rescue, VLM navigation, a kicking G1 humanoid, Fullcourt and planet.txt.">
+</picture></a>
+
+<sub>There are 1,293 stars, one for each commit I made in 2026 by Christmas morning.</sub>
 
 [Portfolio](https://wavy-hec.github.io/PortfolioWebsite/) | [Resume](https://wavy-hec.github.io/PortfolioWebsite/#resume) | [LinkedIn](https://linkedin.com/in/hector-lugo-3rd) | [Google Scholar](https://scholar.google.com/citations?user=Z-sAdqMAAAAJ&hl=en) | [hlugo576@gmail.com](mailto:hlugo576@gmail.com)
 
@@ -7,43 +12,6 @@ Hi, I'm Hector. I graduated from UTRGV with a master's in computer science. Most
 I interned at the Air Force Research Laboratory last summer on multi-camera video, and I'm still working on that project in collaboration with the SWARM Lab at UT Austin. I was also at Idaho National Laboratory for about a year, using autoencoders to clean up smart-grid signals. At UTRGV I co-taught intro CS and was a TA for image processing.
 
 I'm looking for a full-time job in robotics or machine learning, and I'm open to PhD opportunities too. Email is the best way to reach me.
-
-## Projects
-
-Each one opens its page on my portfolio.
-
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/drone"><img src="assets/projects/drone.webp" width="24%" alt="Drone Search and Rescue: a drone with spinning rotors"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/vlm"><img src="assets/projects/vlm.webp" width="24%" alt="VLM-Guided Navigation: a map pin landing on its goal"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/go2"><img src="assets/projects/go2.webp" width="24%" alt="Go2 Walking Policies: a robot dog trotting"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/g1"><img src="assets/projects/g1.webp" width="24%" alt="G1 Humanoid: a humanoid robot doing a high kick"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/microduck"><img src="assets/projects/microduck.webp" width="24%" alt="Microduck Walking: a small robot duck waddling"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/multicam"><img src="assets/projects/multicam.webp" width="24%" alt="MultiCam Video QA: two cameras looking around"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/flowcount"><img src="assets/projects/flowcount.webp" width="24%" alt="FlowCount Traffic Counter: a car in a tracking box"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/compression"><img src="assets/projects/compression.webp" width="24%" alt="State Compression for RL: five layers, narrow in the middle"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/railway"><img src="assets/projects/railway.webp" width="24%" alt="Railway Crossing Accidents: a railway crossing with flashing lights"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/fullcourt"><img src="assets/projects/fullcourt.webp" width="24%" alt="Fullcourt: a ball dropping through a hoop"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/poker"><img src="assets/projects/poker.webp" width="24%" alt="Poker RL: a hand of cards fanning out"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/chess"><img src="assets/projects/chess.webp" width="24%" alt="Zero to Checkmate: a chess knight hopping"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/fighters"><img src="assets/projects/fighters.webp" width="24%" alt="Fighters That Talk: a speech bubble with seven bars that light up"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/desktop"><img src="assets/projects/desktop.webp" width="24%" alt="A Console-Style Linux Desktop: a spinning disc"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/barcomic"><img src="assets/projects/barcomic.webp" width="24%" alt="Barcomic: a scanner line running down a barcode"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/planet"><img src="assets/projects/planet.webp" width="24%" alt="planet.txt: a planet with a ring"></a>
-
-## Play with my work
-
-- **[Walk the robot dog](https://wavy-hec.github.io/PortfolioWebsite/#walk)** past my projects.
-- **[Play poker](https://wavy-hec.github.io/PortfolioWebsite/poker/)** against five bots that taught themselves.
-- **[Finish the NBA season](https://wavy-hec.github.io/PortfolioWebsite/#work/fullcourt)** once, or 20,000 times.
-- **[Dive down to a planet](https://wavy-hec.github.io/planet.txt/)** made of text.
-
-## How my projects see me
-
-<a href="https://github.com/Wavy-Hec/ObjectDetection"><img src="assets/seen/flowcount.webp" width="24%" alt="The canyon photo with two boxes on me: person 0.42 and backpack 0.46"></a>
-<a href="https://github.com/Wavy-Hec/planet.txt"><img src="assets/seen/planet.webp" width="24%" alt="The same photo in colored text characters"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work/fighters"><img src="assets/seen/fighters.webp" width="24%" alt="The same photo in 84 by 84 gray pixels"></a>
-<a href="https://wavy-hec.github.io/PortfolioWebsite/"><img src="assets/seen/portfolio.webp" width="24%" alt="The same photo in squares of light"></a>
-
-[FlowCount](https://github.com/Wavy-Hec/ObjectDetection)'s detector is 46% sure I'm a backpack and 42% sure I'm a person. [planet.txt](https://github.com/Wavy-Hec/planet.txt) draws in text, and so does the banner, which has one of its planets in the sky. The players in [Fighters That Talk](https://wavy-hec.github.io/PortfolioWebsite/#work/fighters) get 84 × 84 gray pixels. My [portfolio](https://wavy-hec.github.io/PortfolioWebsite/) is made of squares of light.
 
 ## Robots
 
@@ -80,11 +48,13 @@ Counts traffic in a video or from a live camera. On city recordings I kept for c
 <a href="https://github.com/Wavy-Hec/planet.txt"><img src="clips/planet.webp" width="32%" alt="Diving from orbit past a planet's ring and down to an island, all in text characters"></a>
 <a href="https://github.com/Wavy-Hec/zero-to-checkmate"><img src="clips/chess.webp" width="32%" alt="A game of 5 by 5 chess against the network. After every reply, a printout shows what it was thinking"></a>
 
-- **[Poker RL](https://github.com/Wavy-Hec/poker-rl)**: six-player hold'em against bots that learned by playing older versions of themselves.
-- **[planet.txt](https://github.com/Wavy-Hec/planet.txt)**: a planet made of text that you can land on, walk around and ride across.
+- **[Poker RL](https://github.com/Wavy-Hec/poker-rl)**: six-player hold'em against bots that learned by playing older versions of themselves. [Play them](https://wavy-hec.github.io/PortfolioWebsite/poker/).
+- **[planet.txt](https://github.com/Wavy-Hec/planet.txt)**: a planet made of text that you can land on, walk around and ride across. [Go there](https://wavy-hec.github.io/planet.txt/).
 - **[Zero to Checkmate](https://github.com/Wavy-Hec/zero-to-checkmate)**: chess against a network that learned by playing itself. It prints what it was thinking.
 
-Also on my [portfolio](https://wavy-hec.github.io/PortfolioWebsite/#work): an NBA forecast that updates itself every morning, Doom players that learn to talk to each other, and an app that knows your comic from its barcode.
+## Also
+
+[An NBA forecast](https://wavy-hec.github.io/PortfolioWebsite/#work/fullcourt) that updates itself every morning, [Doom players](https://wavy-hec.github.io/PortfolioWebsite/#work/fighters) that learn to talk to each other, [a humanoid](https://wavy-hec.github.io/PortfolioWebsite/#work/g1) that walks, with taekwondo next, [an app](https://wavy-hec.github.io/PortfolioWebsite/#work/barcomic) that knows your comic from its barcode, and [a Linux desktop](https://wavy-hec.github.io/PortfolioWebsite/#work/desktop) that works like a game console. You can [walk a robot dog](https://wavy-hec.github.io/PortfolioWebsite/#walk) past all of it on my portfolio.
 
 ## Papers
 
