@@ -1,7 +1,9 @@
-<a href="https://wavy-hec.github.io/PortfolioWebsite/#work"><picture>
+<a href="https://wavy-hec.github.io/PortfolioWebsite/#work">
+<picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.webp">
 <img src="assets/banner.webp" width="100%" alt="Hector Lugo III. Robots, vision and games. A photo of me from behind at the edge of a canyon, redrawn at night in small squares of light. In the sky my projects are constellations that light up one by one: FlowCount, chess, drone rescue, VLM navigation, a kicking G1 humanoid, Fullcourt and planet.txt.">
-</picture></a>
+</picture>
+</a>
 
 <sub>There are 1,293 stars, one for each commit I made in 2026 by Christmas morning.</sub>
 
