@@ -20,7 +20,7 @@ I'm looking for a full-time job in robotics or machine learning, and I'm open to
 <img src="clips/drone-search-rescue.webp" alt="Left: the drone flying over the rubble in Isaac Sim. Right: the robot dog walking up to a person the drone found.">
 
 **[Drone search and rescue](https://github.com/Wavy-Hec/drone-search-rescue)**<br>
-A drone flies over a disaster site in Isaac Sim, maps it and marks the people it finds. Then a robot dog walks out to one of them. I trained the flying and the walking with RL. Next is searching buildings, with a LiDAR SLAM I wrote in C++.
+A drone flies over a disaster site in Isaac Sim, maps it and marks the people it finds. Then a robot dog walks out to one of them. I trained the flying and the walking with RL. The robot dog also explores buildings on its own, with a LiDAR SLAM and an explorer I wrote in C++. Finding people in them comes next.
 
 <img src="clips/go2-camera.webp" width="400" alt="View from the Go2's camera as it walks past a couch and up to a chair">
 
@@ -41,7 +41,7 @@ My thesis project, which came out of the AFRL work. It tests how well vision-lan
 <img src="clips/flowcount.webp" width="600" alt="A highway with every car in a white box. Two yellow lines count the cars that cross them, and a truck parked on the shoulder sets off a warning.">
 
 **[FlowCount](https://github.com/Wavy-Hec/ObjectDetection)**<br>
-Counts traffic in a video or from a live camera. On city recordings I kept for checking, my tracker missed 117 of 1,365 crossings. With the same detector, ByteTrack missed 168.<br>
+Counts traffic in a video or from a live camera, and measures how fast it drives. On city recordings I kept for checking, my tracker missed 117 of 1,365 crossings. With the same detector, ByteTrack missed 168.<br>
 <sub>Video: [SLICE dataset](https://www.nes.uni-due.de/wp-content/data/slice/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cut and made smaller</sub>
 
 ## Games
@@ -56,7 +56,7 @@ Counts traffic in a video or from a live camera. On city recordings I kept for c
 
 ## Also
 
-[An NBA forecast](https://wavy-hec.github.io/PortfolioWebsite/#work/fullcourt) that updates itself every morning, [Doom players](https://wavy-hec.github.io/PortfolioWebsite/#work/fighters) that learn to talk to each other, [a humanoid](https://wavy-hec.github.io/PortfolioWebsite/#work/g1) that walks, with taekwondo next, [an app](https://wavy-hec.github.io/PortfolioWebsite/#work/barcomic) that knows your comic from its barcode, and [a Linux desktop](https://wavy-hec.github.io/PortfolioWebsite/#work/desktop) that works like a game console. You can [walk a robot dog](https://wavy-hec.github.io/PortfolioWebsite/#walk) past all of it on my portfolio.
+[An NBA forecast](https://wavy-hec.github.io/PortfolioWebsite/#work/fullcourt) that updates itself every morning, [Doom and Pong players](https://wavy-hec.github.io/PortfolioWebsite/#work/fighters) that learn to talk to each other, [a humanoid](https://wavy-hec.github.io/PortfolioWebsite/#work/g1) that walks, with taekwondo next, [an app](https://wavy-hec.github.io/PortfolioWebsite/#work/every-issue) that knows your comic from its barcode, and [a Linux desktop](https://wavy-hec.github.io/PortfolioWebsite/#work/desktop) that works like a game console. You can [walk a robot dog](https://wavy-hec.github.io/PortfolioWebsite/#walk) past all of it on my portfolio.
 
 ## Papers
 
