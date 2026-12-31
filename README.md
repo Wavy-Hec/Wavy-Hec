@@ -5,9 +5,16 @@
 <img src="strips/kick.webp" width="100%" alt="A humanoid robot does a jumping spin kick, in six moments next to each other. An orange line follows its foot from the ground, over its head and back down.">
 </picture>
 </a>
+<a href="https://github.com/Wavy-Hec/taekwondo-g1#step-5-a-sparring-drill">
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="strips/sparring.webp">
+<source type="image/avif" srcset="strips/sparring.avif">
+<img src="strips/sparring.webp" width="100%" alt="Two humanoid robots in three pictures, one with a blue vest and one with a red one. Blue does a front kick, red answers with an axe kick, and they bow. Blue and red lines follow their feet.">
+</picture>
+</a>
 
 **[Taekwondo G1](https://github.com/Wavy-Hec/taekwondo-g1)**<br>
-I do taekwondo, so I'm teaching it to a humanoid, in simulation. At first it fell in all 1,000 tries, because in the recording it learned from, the jump floats. I gave the jump real gravity, and it learned to land. Now one policy does a whole routine, from the bow to the backflip, and finishes 994 of 1,000 tries. Next, two of them learn to spar.
+I do taekwondo, so I'm teaching it to a humanoid, in simulation. At first it fell in all 1,000 tries, because in the recording it learned from, the jump floats. I gave the jump real gravity, and it learned to land. Now one policy does a whole routine, from the bow to the backflip, and finishes 994 of 1,000 tries. Two of them also do a sparring drill. Both know what comes, so it isn't a fight. Next, they learn to spar freely.
 
 Hi, I'm Hector. I graduated from UTRGV with a master's in computer science. Most of my work is reinforcement learning for robots, and using vision-language models to tell them where to go.
 

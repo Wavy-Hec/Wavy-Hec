@@ -189,6 +189,23 @@ def kick():
     save("kick", pictures, rest=2.5)
 
 
+def sparring():
+    """One robot kicks, the other one answers, and they bow. The three pictures move one after the other."""
+    clip = newest("taekwondo-g1", "docs/sparring.gif")
+    blue, red = (205, 232, 0.6, 0.4), (350, 10, 0.6, 0.4)
+    moments = []
+    for start, end, left in ((5.5, 6.44, 66), (8.2, 9.6, 45), (14.9, 16.9, 52)):
+        moment = play(clip, start, end, (left, 88, left + 350, 396), (397, 350), rate=18)
+        moments.append(black_and_white(moment, [blue, red], middle=0.2))
+    last = [moment[-1] for moment in moments]
+    pictures = side_by_side(*[[picture] for picture in last]) * 8
+    for n, moment in enumerate(moments):
+        for picture in moment:
+            shown = last[:n] + [picture] + last[n + 1:]
+            pictures += side_by_side(*[[picture] for picture in shown])
+    save("sparring", pictures, rest=2.5)
+
+
 def drone():
     """The drone measures the ground with a laser, and the robot walks to a person it found."""
     flight = play(newest("drone-search-rescue", "docs/media/flight.webp"), 1.4, 10, (110, 60, 755, 540), (516, 384))
@@ -266,7 +283,8 @@ def planet():
     save("planet", pictures, quality=46)
 
 
-STRIPS = {make.__name__: make for make in (kick, drone, inside, chair, cars, duck, poker, chess, fighters, planet)}
+EVERY = kick, sparring, drone, inside, chair, cars, duck, poker, chess, fighters, planet
+STRIPS = {make.__name__: make for make in EVERY}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(STRIPS)
